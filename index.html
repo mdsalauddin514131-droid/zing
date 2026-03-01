@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zing - Salauddin Qureshi</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background-color: #e9ecef; }
+        header { background-color: #007bff; color: white; padding: 15px; text-align: center; font-size: 24px; font-weight: bold; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .main { max-width: 450px; margin: 20px auto; padding: 10px; }
+        .box { background: white; padding: 15px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        textarea { width: 93%; border: 1px solid #ccc; border-radius: 8px; padding: 12px; font-size: 16px; resize: none; }
+        .btn { background-color: #28a745; color: white; border: none; padding: 12px; border-radius: 8px; width: 100%; font-size: 18px; font-weight: bold; margin-top: 10px; cursor: pointer; }
+        .post { background: white; padding: 15px; border-radius: 10px; border-left: 5px solid #007bff; margin-top: 10px; }
+        .name { color: #007bff; font-weight: bold; margin-bottom: 5px; display: block; }
+    </style>
+</head>
+<body>
+
+<header>Zing - Social Media</header>
+
+<div class="main">
+    <div class="box">
+        <textarea id="msg" placeholder="सलाउद्दीन जी, आज की क्या खबर है?"></textarea>
+        <button class="btn" onclick="send()">Post (पोस्ट करें)</button>
+    </div>
+
+    <div id="wall">
+        <div class="post">
+            <span class="name">Mohammad Salauddin Qureshi</span>
+            <p>Zing ऐप में आपका स्वागत है! यह मेरा अपना बनाया हुआ प्लेटफॉर्म है।</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function send() {
+        var text = document.getElementById('msg').value;
+        if(text == "") { alert("कुछ तो लिखिये!"); return; }
+        var wall = document.getElementById('wall');
+        var post = document.createElement('div');
+        post.className = 'post';
+        post.innerHTML = '<span class="name">Mohammad Salauddin Qureshi</span><p>' + text + '</p>';
+        wall.prepend(post);
+        document.getElementById('msg').value = "";
+    }
+</script>
+
+</body>
+</html>
